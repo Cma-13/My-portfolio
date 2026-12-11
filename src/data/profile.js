@@ -20,15 +20,13 @@ export const projects = [
     name: "RAG Document Q&A Assistant",
     subtitle: "AI assistant for your own documents",
     summary:
-      "Upload PDFs, including scanned Nepali ones, and ask questions in English or Nepali. Answers come only from your documents, with the page they were found on.",
-    tech: ["FastAPI", "Next.js", "PostgreSQL", "pgvector", "Groq", "Ollama", "MCP", "Tesseract OCR", "Docker"],
+      "Upload PDFs and ask questions. Answers come only from your documents, with the page they were found on.",
+    tech: ["FastAPI", "Next.js", "PostgreSQL", "pgvector", "Groq", "Ollama", "MCP", "Docker"],
     highlights: [
       "Hybrid search that combines vector similarity with Postgres full-text search",
       "An agent that calls search tools in a loop to combine answers from several documents",
-      "OCR for scanned PDFs, including Nepali (Devanagari) and legacy Preeti-font documents",
-      "Gmail connection through a second MCP server: search emails and import PDF attachments from the chat",
       "MCP server so the knowledge base also works from Claude Desktop",
-      "Login with JWT or Google, with private documents per user",
+      "Login with JWT or Google, private documents per user, and OCR for scanned PDFs",
     ],
     github: "https://github.com/Cma-13/rag-assistant-tool",
   },
@@ -63,18 +61,43 @@ export const projects = [
     demo: "https://seemasingdan77.pythonanywhere.com",
   },
   {
-    name: "Hybrid Spam Detection",
-    subtitle: "Machine learning project, Naive Bayes + DBSCAN",
+    name: "Movie Manager",
+    subtitle: "Movie archive management system",
     summary:
-      "Detects spam SMS by combining classifiers with clustering. A hybrid Naive Bayes + DBSCAN model catches 86.7% of spam, up from 77.5% with Naive Bayes alone.",
-    tech: ["Python", "scikit-learn", "pandas", "Matplotlib", "Jupyter"],
+      "A movie archive app for storing and managing movie records, built on ASP.NET Core 9 with a MySQL database.",
+    tech: ["ASP.NET Core 9", "C#", "Entity Framework Core", "MySQL"],
     highlights: [
-      "Naive Bayes, Random Forest and SVM compared on spam precision, recall and F1, not just accuracy",
-      "Found that spam forms dense template clusters rather than outliers, using KMeans and DBSCAN on SVD features",
-      "Hybrid model that uses DBSCAN spam clusters as a second opinion for Naive Bayes, raising spam F1 from 0.873 to 0.908",
-      "Fair evaluation: duplicates removed before splitting and settings chosen with 5-fold cross-validation",
+      "Movie archive management system built with ASP.NET Core 9 and C#",
+      "Entity Framework Core stores and manages the movie records in a MySQL database",
+    ],
+    github: "https://github.com/Cma-13/MovieManager",
+  },
+  {
+    name: "Spam Classification and Anomaly Detection",
+    subtitle: "Machine learning project",
+    summary:
+      "Detects spam SMS by combining classic classifiers with clustering to catch unusual messages.",
+    tech: ["Python", "scikit-learn", "Jupyter"],
+    highlights: [
+      "Naive Bayes, Random Forest and SVM classifiers compared side by side",
+      "KMeans and DBSCAN clustering to find unusual messages",
+      "PCA to visualise how the messages group together",
     ],
     github: "https://github.com/Cma-13/Hybrid-Pattern-Recognition-System-for-Spam-Classification-and-Anomaly-Detection",
+  },
+];
+
+export const experience = [
+  {
+    role: "AI/ML Developer Intern",
+    company: "Treeleaf Technologies",
+    place: "Lalitpur, Nepal (hybrid)",
+    dates: "Aug 2026 – Dec 2026",
+    highlights: [
+      "Built DocQuery, a RAG assistant that answers only from uploaded PDFs, with page-level sources",
+      "Added hybrid search, an agent loop with tool calling, and Groq with automatic fallback to local Ollama",
+      "Added MCP tools inside the app, including a Gmail MCP server, and Nepali OCR for scanned PDFs",
+    ],
   },
 ];
 
