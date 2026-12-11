@@ -102,12 +102,12 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "SQL", "Java", "C", "C++", "PHP"] },
-  { group: "Backend", items: ["Django", "FastAPI", "REST APIs", "Node.js / Express", "Flask", "ASP.NET", "Java Servlet"] },
+  { group: "Languages", items: ["C#", "SQL", "Python", "JavaScript", "TypeScript", "Java", "C", "C++", "PHP"] },
+  { group: "Backend", items: ["ASP.NET Core", "Entity Framework Core", "REST APIs", "Django", "FastAPI", "Node.js / Express", "Flask", "Java Servlet"] },
   { group: "Frontend", items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"] },
-  { group: "Databases", items: ["PostgreSQL (pgvector)", "MySQL", "MongoDB", "SQLite"] },
+  { group: "Databases", items: ["MySQL", "SQLite", "PostgreSQL", "MongoDB"] },
   { group: "AI / ML", items: ["RAG", "LLM integration (Groq, Ollama)", "MCP", "scikit-learn"] },
-  { group: "Tools", items: ["Git", "GitHub", "Docker", "Docker Compose", "Jira", "Jupyter Notebook", "WordPress"] },
+  { group: "Tools & Platforms", items: ["GitHub", "Docker", "Jira", "WordPress"] },
 ];
 
 export const education = [
