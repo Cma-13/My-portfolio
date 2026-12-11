@@ -1,4 +1,4 @@
-import { profile, projects, skills, education, certificates } from "./data/profile.js";
+import { profile, projects, experience, skills, education, certificates } from "./data/profile.js";
 
 /* Small arrow shown after external links */
 function ArrowUpRight({ className = "w-4 h-4" }) {
@@ -39,6 +39,7 @@ function Section({ id, title, intro, children }) {
 function Nav() {
   const links = [
     ["Projects", "#projects"],
+    ["Experience", "#experience"],
     ["Skills", "#skills"],
     ["Education", "#education"],
     ["Contact", "#contact"],
@@ -181,6 +182,29 @@ function Projects() {
   );
 }
 
+function Experience() {
+  return (
+    <Section id="experience" title="Experience">
+      <div className="space-y-6">
+        {experience.map((e) => (
+          <article key={e.company} className="rounded-2xl bg-card border border-line p-7 sm:p-10 grid lg:grid-cols-2 gap-8 lg:gap-14">
+            <div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">{e.role}</h3>
+              <p className="mt-1 text-lg text-muted">{e.company}</p>
+              <p className="mt-5 text-lg">{e.dates}</p>
+              <p className="text-muted">{e.place}</p>
+            </div>
+            <div className="lg:border-l lg:border-line lg:pl-14">
+              <h4 className="font-display text-lg font-semibold mb-4">What I did</h4>
+              <Highlights items={e.highlights} />
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function Skills() {
   return (
     <Section id="skills" title="Skills" intro="The languages and tools I have used in real projects.">
@@ -263,6 +287,7 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-5 sm:px-8">
         <Hero />
         <Projects />
+        <Experience />
         <Skills />
         <Education />
         <Contact />
